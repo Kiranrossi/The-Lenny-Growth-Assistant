@@ -1,0 +1,20 @@
+# Environment secrets — never commit these
+.env
+backend/.env
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / React
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Transcript data — large, third-party, and reproducible via ingestion
+# instructions in docs/PLAN.md instead of committing 303 episodes raw
+backend/data/
+
+# OS junk
+.DS_Store

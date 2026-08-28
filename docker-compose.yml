@@ -1,0 +1,38 @@
+# Ollama is deliberately NOT in this file — it runs natively on your Mac
+# (`ollama serve`) so it gets direct Metal/GPU acceleration. Docker Desktop
+# on macOS can't pass through Apple Silicon GPU access to containers, so
+# containerizing Ollama here would make it slower for no benefit.
+#
+# Postgres is also not defined here by default — this targets a hosted
+# Supabase/Railway instance via DATABASE_URL in .env. If you'd rather run
+# Postgres locally, uncomment the `db` service below and point DATABASE_URL
+# at it instead.
+
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    # Lets the container reach Ollama running on your host Mac:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build: ./frontend-react
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+# Optional local Postgres w/ pgvector, if you don't want to use Supabase:
+#   db:
+#     image: ankane/pgvector
+#     environment:
+#       POSTGRES_PASSWORD: postgres
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - pgdata:/var/lib/postgresql/data
+# volumes:
+#   pgdata:
